@@ -10,14 +10,58 @@ trusted on your machine.
 > warranty. Do **not** install them on production or shared machines, and
 > remove them when you no longer need them (see [Removing the Trust Anchors](#removing-the-trust-anchors)).
 
-> **Need help?** Questions, problems, or contributions (e.g., instructions for
-> another OS or browser)? Write to **[pqc-contact@openca.org](mailto:pqc-contact@openca.org)**.
+**Need help?** Questions, problems, or contributions (e.g., instructions for
+another OS or browser)? Write to **[pqc-contact@openca.org](mailto:pqc-contact@openca.org)**.
+
+## Trust Anchors, what they are and why you need them
+
+**What these Trust Anchors are used for.** They secure the OpenCA Labs
+website and services. Once installed, you can reach them with a browser
+that supports ML-DSA in TLS (e.g., Chrome, Edge, Opera). Mozilla Firefox
+currently does not support ML-DSA in TLS, and no official date for its
+support is available.
+
+## Use the Trust Anchors (in real life)
+
+After installing the trust anchors, you can test the support in your applications such
+as browsers that support ML-DSA by visiting the PQC-enabled OpenCA Labs websites:
+
+* [Apache-Served OpenCA Labs Website](https://www.openca.org:4443) (ML-DSA-87 Root)
+* [NGINX-Served OpenCA Labs Website](https://www.openca.org:8443) (ML-DSA-87 Root)
+
+Additionally, here are some details about some limitations observed in current browser
+implementations that you might want to be aware of:
+
+- **Key exchange note.** The servers are configured with stronger PQC key
+exchange (KEX) parameter sets (e.g., P384 + ML-KEM-1024 and the pure
+variants of ML-KEM). However, all the browsers we tested appear to
+implement only the X25519MLKEM768 hybrid. We hope implementations will
+catch up with the combinations standardized in RFC 10024, adding the
+remaining hybrid combinations and pure ML-KEM deployments (e.g.,
+ML-KEM-1024).
+
+- **Browser support note.** As of now, only certain browsers support ML-DSA in TLS. Chrome, Edge, and Opera have experimental support, while Firefox does not yet support it. Keep your browser updated to benefit from the latest PQC features.
+
+In order to verify what algorithms and certificates are used in your browsing sessions,
+you can use CTRL+SHIFT+I (or F12) to open the browser's developer tools and inspect the security details of the connection.
+
+Here's an example of how to check the security details in Chrome:
+
+1. Open the developer tools (CTRL+SHIFT+I or F12).
+2. Go to the "Security" tab.
+3. Click on "View certificate" to inspect the certificate chain and verify that the ML-DSA Root CA is trusted.
+
+Similar steps can be followed in other browsers that support ML-DSA.
+
+![Example: Checking Security Details in Chrome](resources/example-security-details-view.png)
 
 ---
 
 ## Contents
 
 - [Installing the OpenCA PKI Trust Anchors](#installing-the-openca-pki-trust-anchors)
+  - [Trust Anchors, what they are and why you need them](#trust-anchors-what-they-are-and-why-you-need-them)
+  - [Use the Trust Anchors (in real life)](#use-the-trust-anchors-in-real-life)
   - [Contents](#contents)
   - [1. What you will install](#1-what-you-will-install)
   - [2. Download the files](#2-download-the-files)
