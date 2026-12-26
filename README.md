@@ -11,7 +11,7 @@ trusted on your machine.
 > remove them when you no longer need them (see [Removing the Trust Anchors](#removing-the-trust-anchors)).
 
 **Need help?** Questions, problems, or contributions (e.g., instructions for
-another OS or browser)? Write to **[pqc-contact@openca.org](mailto:pqc-contact@openca.org)**.
+another OS or browser)? Write to **[ocapki-support@openca.org](mailto:ocapki-support@openca.org)**.
 
 ## Trust Anchors, what they are and why you need them
 
@@ -269,7 +269,7 @@ openssl x509 -in ocapki-mldsa87-root.cer -noout -subject -fingerprint -sha256
 
 (OpenSSL 3.5 or later is needed to read ML-DSA certificates. If a
 fingerprint does not match, do not install the certificate and contact
-[pqc-contact@openca.org](mailto:pqc-contact@openca.org).)
+[ocapki-support@openca.org](mailto:ocapki-support@openca.org).)
 
 ---
 
@@ -298,4 +298,4 @@ where you installed them:
 
 For questions, further instructions, or to contribute improvements (new
 platforms, browsers, corrections), contact
-**[pqc-contact@openca.org](mailto:pqc-contact@openca.org)**.
+**[ocapki-support@openca.org](mailto:ocapki-support@openca.org)**.
